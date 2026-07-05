@@ -215,3 +215,110 @@ FROM KhachHang K
 JOIN DangKy D ON K.MaKH = D.MaKH
 GROUP BY K.MaKH, K.HoTen
 HAVING COUNT(D.MaGoi) > 3;
+
+
+Dưới đây là lời giải chi tiết cho Đề số 03 môn Nhập môn công nghệ phần mềm. Bạn có thể sử dụng nội dung này để đưa vào file Word báo cáo của mình.
+
+### Câu 1: Xác định các actor chính (2 điểm)
+
+Từ mô tả bài toán, hệ thống có hai đối tượng chính tương tác trực tiếp:
+
+1. **Học viên:** Người sử dụng hệ thống để tra cứu, tìm hiểu, đăng ký và theo dõi việc học của bản thân.
+2. **Nhân viên trung tâm:** Người quản trị và vận hành các hoạt động liên quan đến khóa học và học viên trên hệ thống.
+
+---
+
+### Câu 2: Xác định các use case chính (2 điểm)
+
+Dựa vào các hành động được liệt kê trong đề bài, ta xác định được các Use Case chính chia theo từng Actor như sau:
+
+**Dành cho Actor Học viên:**
+
+1. Tìm kiếm khóa học
+2. Xem thông tin khóa học
+3. Đăng ký khóa học
+4. Theo dõi lịch học
+
+**Dành cho Actor Nhân viên trung tâm:**
+5. Thêm khóa học
+6. Cập nhật thông tin khóa học
+7. Xác nhận đăng ký (của học viên)
+
+*(Lưu ý: Có thể bổ sung thêm use case "Đăng nhập" vì đây là hệ thống có quản lý dữ liệu cá nhân như lịch học, đăng ký, tuy nhiên đề không đề cập rõ thì chỉ cần liệt kê sát với mô tả là đủ điểm).*
+
+---
+
+### Câu 3: Vẽ Use Case Diagram (3 điểm)
+
+*(Vì đề yêu cầu sử dụng phần mềm **Visual Paradigm** để vẽ, dưới đây là hướng dẫn chi tiết cách để bạn kéo thả các thành phần trong phần mềm sao cho chuẩn xác nhất)*
+
+**1. Sơ đồ Use Case tổng quát toàn hệ thống:**
+
+* **Actor:** Kéo 2 hình người tượng trưng cho `Học viên` (đặt bên trái) và `Nhân viên trung tâm` (đặt bên phải).
+* **System Boundary:** Vẽ một khung hình chữ nhật ở giữa (System), đặt tên là `Hệ thống quản lý đăng ký khóa học`.
+* **Use Case (các hình oval bên trong khung):**
+* Kéo mũi tên (Association) từ `Học viên` chỉ vào các Use case: `Tìm kiếm khóa học`, `Xem thông tin khóa học`, `Đăng ký khóa học`, `Theo dõi lịch học`.
+* Kéo mũi tên từ `Nhân viên trung tâm` chỉ vào các Use case: `Thêm khóa học`, `Cập nhật thông tin khóa học`, `Xác nhận đăng ký`.
+
+
+* **Mối quan hệ mở rộng (Tùy chọn để điểm cao hơn):** Có thể vẽ mũi tên nét đứt `<<extend>>` từ `Xem thông tin khóa học` trỏ về `Tìm kiếm khóa học` (vì phải tìm kiếm mới xem được thông tin).
+
+**2. Sơ đồ Use case cho hai use case chính ("Đăng ký khóa học" & "Xác nhận đăng ký"):**
+Bạn vẽ một sơ đồ nhỏ gọn hơn chỉ tập trung vào 2 quy trình này.
+
+* **Actor `Học viên**` --- (Association) ---> **Use Case `Đăng ký khóa học**`.
+* **Actor `Nhân viên trung tâm**` --- (Association) ---> **Use Case `Xác nhận đăng ký**`.
+* *Mối liên hệ:* Bạn có thể biểu diễn dữ liệu luân chuyển bằng cách ghi chú rằng `Xác nhận đăng ký` sẽ xử lý các yêu cầu được tạo ra từ `Đăng ký khóa học`.
+
+---
+
+### Câu 4: Viết mô tả chi tiết nghiệp vụ (3 điểm)
+
+Dưới đây là kịch bản đặc tả (Use Case Specification) cho 2 use case theo đúng chuẩn kỹ nghệ phần mềm.
+
+#### 1. Đặc tả Use Case: Đăng ký khóa học
+
+* **Tên Use Case:** Đăng ký khóa học
+* **Actor chính:** Học viên
+* **Mục đích:** Cho phép học viên đăng ký tham gia một khóa học cụ thể trên hệ thống.
+* **Tiền điều kiện (Pre-conditions):** Học viên đang xem thông tin chi tiết của một khóa học và khóa học đó vẫn còn hạn đăng ký/còn chỗ trống.
+* **Luồng sự kiện chính (Basic Flow):**
+1. Học viên nhấn vào nút "Đăng ký" trên trang thông tin khóa học.
+2. Hệ thống hiển thị biểu mẫu xác nhận đăng ký (gồm tên khóa học, học phí, lịch học).
+3. Học viên kiểm tra thông tin và nhấn "Xác nhận đăng ký".
+4. Hệ thống lưu yêu cầu đăng ký của học viên vào CSDL với trạng thái là "Chờ xác nhận".
+5. Hệ thống hiển thị thông báo "Đăng ký thành công, đang chờ trung tâm xác nhận" cho học viên.
+
+
+* **Luồng sự kiện thay thế (Alternative Flow):**
+* *Khóa học đã đầy:* Tại bước 1, nếu khóa học đã đủ số lượng, hệ thống ẩn nút "Đăng ký" hoặc thông báo "Khóa học đã hết chỗ" và không cho phép thực hiện bước tiếp theo.
+
+
+* **Hậu điều kiện (Post-conditions):** Một bản ghi yêu cầu đăng ký mới được tạo trong hệ thống với trạng thái "Chờ xác nhận".
+
+#### 2. Đặc tả Use Case: Xác nhận đăng ký
+
+* **Tên Use Case:** Xác nhận đăng ký
+* **Actor chính:** Nhân viên trung tâm
+* **Mục đích:** Cho phép nhân viên kiểm tra và duyệt các yêu cầu đăng ký khóa học của học viên.
+* **Tiền điều kiện (Pre-conditions):** Nhân viên trung tâm đã đăng nhập vào hệ thống quản lý. Tồn tại ít nhất một yêu cầu đăng ký đang ở trạng thái "Chờ xác nhận".
+* **Luồng sự kiện chính (Basic Flow):**
+1. Nhân viên truy cập vào chức năng "Quản lý đăng ký khóa học".
+2. Hệ thống hiển thị danh sách các đăng ký đang "Chờ xác nhận".
+3. Nhân viên chọn một yêu cầu đăng ký cụ thể để xem chi tiết thông tin (thông tin học viên, khóa học đã chọn).
+4. Nhân viên chọn thao tác "Xác nhận".
+5. Hệ thống cập nhật trạng thái của đăng ký đó từ "Chờ xác nhận" sang "Đã xác nhận" (hoặc "Thành công").
+6. Hệ thống thêm học viên vào danh sách lớp của khóa học tương ứng.
+7. (Tùy chọn) Hệ thống tự động gửi thông báo/email cho học viên về việc đăng ký đã được duyệt thành công.
+
+
+* **Luồng sự kiện thay thế (Alternative Flow):**
+* *Từ chối đăng ký:* Tại bước 4, nhân viên có thể chọn "Từ chối" (do lỗi hệ thống, học viên chưa đóng phí, v.v.). Hệ thống sẽ cập nhật trạng thái thành "Đã hủy" và yêu cầu nhân viên nhập lý do từ chối để gửi cho học viên.
+
+
+* **Hậu điều kiện (Post-conditions):** Trạng thái yêu cầu đăng ký được cập nhật thành "Đã xác nhận". Danh sách lớp học được cập nhật thêm học viên mới.
+
+---
+
+*Đừng quên khi làm bài xong trên Word thì lưu file với cấu trúc tên đề bài đã yêu cầu: `[Mã_SV]_[Họ_tên]_[Đề_số_03].docx` nhé.*
+
